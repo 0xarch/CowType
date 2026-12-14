@@ -35,22 +35,22 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "0f1fdd620de41bfee298676a80a796400e69c982088605d6c44b0aa78210ba92",
-      "bytes": 18833
+      "sha256": "e4cbef03ec60693c145b86395e5832360efbb9179f7c0ff92dd2711b746210e6",
+      "bytes": 19908
     },
     {
       "path": "CMakeLists.txt",
-      "sha256": "c5acb6c7d76f37e766a7f320d39d9555d72e1e5087811461ce8ce7c3ae2d16ab",
+      "sha256": "9731eaf85b46baa6c871f44e283acf36fb7a923ab56de1327be6053b2b729820",
       "bytes": 24147
     },
     {
       "path": "Cargo.lock",
-      "sha256": "a40eadfa584c3519d81a370dbbc8d49d34d94875a22aab9e258d0732b21b45d5",
+      "sha256": "6e14e94b1030c8d583e6e1019f4725bcfa192fb4030603fb8363aa0478e2dfda",
       "bytes": 151
     },
     {
       "path": "Cargo.toml",
-      "sha256": "80fe4e30dc1fba351295457630fbf8a51920c1a11e57397c6632a9ad62329ca3",
+      "sha256": "93b83a0da792a567d4e71a6c7e82e56d9fda3af4b2da4858f4441c4ab9b999a2",
       "bytes": 322
     },
     {
@@ -191,7 +191,7 @@
     },
     {
       "path": "packaging/arch/PKGBUILD.in",
-      "sha256": "1e953d5ad818d4b806eef4f65d7d1eaee57f3292a21a8a97486786d96a51e2fe",
+      "sha256": "b874f84a3b5be89c01baf3bfc30fb85de99a9868a617ec55fbc8150f95c5d8e1",
       "bytes": 1696
     },
     {
@@ -476,7 +476,7 @@
     },
     {
       "path": "src-settings/app/main.py",
-      "sha256": "efa7432eaa596dd6cdabb0086400da2fd5a82ab160c0c8aa676e3cddcc12dd0a",
+      "sha256": "976ac9cab9c01557490d2dca4a455782ceb5c436aae887f4d2a8b0ed8f013c21",
       "bytes": 43588
     },
     {
@@ -571,12 +571,12 @@
     },
     {
       "path": "src-voice/Cargo.lock",
-      "sha256": "86de3563308d1c3a156be6ceedc6b77b82c4515965aee2217449f456a776b5d9",
+      "sha256": "a1f80f027192cb27b21e33497ed36fe852f78a98f2d230ea2ba55bf7334d9cac",
       "bytes": 11496
     },
     {
       "path": "src-voice/Cargo.toml",
-      "sha256": "cb1279d1f1f887808911be838613377d89e3f546fc092ab845570021179c6f1e",
+      "sha256": "d3cfb808a187e92bb9155b44fb5afd65d7fb6e3a61d9b769bba855f5e57e94fd",
       "bytes": 473
     },
     {
@@ -1066,7 +1066,7 @@
     },
     {
       "path": "tooling/package_arch.py",
-      "sha256": "760eea98bacfd6b952facef5edef3d29a986a7d3cd4f9ce92d9189d2ed74a75d",
+      "sha256": "635944f67db5672b30e28080418db9110e79043daaf1e74e01f1f6940784737e",
       "bytes": 5404
     },
     {
