@@ -65,7 +65,7 @@ build)
       chown -R builder:builder "$source_dir" dist/packages
       runuser -u builder -- "$source_dir/build.sh" arch --prepared --output "$PWD/dist/packages"
       ;;
-    *) "$source_dir/build.sh" "$2" --prepared --output "$PWD/dist/packages" ;;
+    *) "$source_dir/build.sh" "${3:?deb or rpm}" --distro "$2" --prepared --output "$PWD/dist/packages" ;;
   esac
   ;;
 verify)

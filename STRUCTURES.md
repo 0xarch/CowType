@@ -2,8 +2,7 @@
 
 | 路径 | 用途 |
 |---|---|
-| build.sh | 本地与 CI 的统一原生打包入口，自动识别发行版或接受发行版参数；实现位于 tooling/build.py，安装包输出到 dist/ |
-| build-arch.sh | 调用 build.sh arch 的兼容入口 |
+| build.sh | 本地与 CI 的统一原生打包入口，自动识别发行版或接受 arch/deb/rpm 包格式参数；实现位于 tooling/build.py，安装包输出到 dist/ |
 | src/ | Rust 本体：词典、候选、CLDR 表情符号匹配、组句、会话、学习、配置、i18n、C ABI 和 CLI |
 | src-fcitx5/ | C++ Fcitx5 插件、libime 适配、候选显示、热键、配置和诊断；gb18030/ 和 unicode/ 提供独立码表输入，engine/shortcuts.h 派发统一功能快捷键；compat/ 集中处理不同 Fcitx5 版本的目录、转义解析及工厂导出；include/cowtype2.h 定义 ABI |
 | src-settings/ | Python GTK4/libadwaita 设置程序、学习记忆查看与编辑、配置读写、启动器、桌面入口和文案读取 |

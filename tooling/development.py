@@ -18,7 +18,7 @@ BUILD_DIRS = {'target', 'build', 'dist', '.venv', '.cargo-home', 'resources'}
 ENV_DIRS = {'.git', '.agents', '.aws', '.codex'}
 ROOT_FILES = {'.gitignore', '.gitattributes', 'AGENTS.md', 'LICENSE', 'NOTICE.md',
               'README.md', 'STRUCTURES.md', 'Cargo.toml', 'Cargo.lock', 'CMakeLists.txt',
-              'CHANGELOG.md', 'QUESTIONS.md', 'build.sh', 'build-arch.sh'}
+              'CHANGELOG.md', 'QUESTIONS.md', 'build.sh'}
 ROOT_DIRS = {'LICENSES', 'assets', 'docs', 'i18n', 'packaging', 'tests', 'tooling', '.github'}
 EXCLUDED_SUFFIXES = {'.onnx', '.pt', '.pth', '.bin', '.gguf', '.safetensors',
                      '.so', '.a', '.o', '.wcache', '.log', '.zip', '.tar', '.gz'}

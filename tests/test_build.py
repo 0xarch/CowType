@@ -24,17 +24,36 @@ class BuildEntryTests(unittest.TestCase):
         return result, command, prepare
 
     def test_check_never_downloads_or_builds(self):
-        result, command, prepare = self.invoke(['debian', '--check'])
+        result, command, prepare = self.invoke(['deb', '--check'])
         self.assertEqual(result, 0)
         prepare.assert_not_called()
         self.assertEqual(len(command.call_args_list), 1)
         self.assertIn('development.py', str(command.call_args.args[1]))
 
     def test_foreign_target_is_rejected_before_any_command(self):
-        result, command, prepare = self.invoke(['fedora45'])
+        result, command, prepare = self.invoke(['rpm'])
         self.assertEqual(result, 1)
         command.assert_not_called()
         prepare.assert_not_called()
+
+    def test_explicit_format_preserves_each_distribution_label(self):
+        for family, label, form in [('ubuntu', 'ubuntu26.04', 'deb'),
+                                    ('deepin', 'deepin25', 'deb'),
+                                    ('openkylin', 'openkylin', 'deb'),
+                                    ('fedora', 'fedora45', 'rpm'),
+                                    ('opensusetumbleweed', 'opensusetumbleweed', 'rpm')]:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for relative in ('build/data/ice', 'build/data/wubi', 'build/voice-vendor'):
+                    (root / relative).mkdir(parents=True)
+                with patch.object(builder, 'ROOT', root), \
+                        patch.object(builder.subprocess, 'check_output', return_value='/usr/lib64\n'):
+                    result, command, prepare = self.invoke(
+                        [form, '--prepared', '--output', str(root / 'output')], host=(family, label))
+                self.assertEqual(result, 0)
+                prepare.assert_not_called()
+                self.assertIn(label, command.call_args.args)
+                self.assertIn(form, command.call_args.args)
 
     def test_all_ci_distribution_labels_are_recognized(self):
         for label, family in [('arch', 'arch'), ('fedora45', 'fedora'),
@@ -43,9 +62,9 @@ class BuildEntryTests(unittest.TestCase):
                               ('openkylin', 'openkylin'),
                               ('opensusetumbleweed', 'opensusetumbleweed'),
                               ('opensuseleap16.0', 'opensuseleap')]:
-            self.assertEqual(builder.target_family(label), family)
+            self.assertEqual(builder.distribution_family(label), family)
         with self.assertRaises(ValueError):
-            builder.target_family('debian;echo unsafe')
+            builder.distribution_family('debian;echo unsafe')
 
     def test_os_release_case_and_versions(self):
         for content, expected in [
@@ -79,7 +98,7 @@ class BuildEntryTests(unittest.TestCase):
             with patch.object(builder, 'ROOT', root), \
                     patch.object(builder.subprocess, 'check_output', return_value='/usr/lib64\n'):
                 result, command, prepare = self.invoke(
-                    ['opensuseleap16.0', '--prepared', '--output', str(root / 'output')],
+                    ['rpm', '--distro', 'opensuseleap16.0', '--prepared', '--output', str(root / 'output')],
                     host=('opensuseleap', 'opensuseleap16.0'))
             self.assertEqual(result, 0)
             prepare.assert_not_called()

@@ -144,7 +144,7 @@ GitHub Actions 已验证以下 Linux 目标的容器构建、安装包和插件�
 | openKylin 3.0 | x86_64 | `.deb` |
 
 在 [Releases](https://github.com/0xarch/CowType/releases) 下载对应的发布包，
-或在 [Actions](https://github.com/0xarch/CowType/actions/workflows/linux-packages.yml) 中打开成功的运行，从 **Artifacts** 下载（下载 Actions 产物需要登录 GitHub）定期主线构建。
+或在 [Actions](https://github.com/0xarch/CowType/actions/workflows/linux-packages.yml) 中打开成功的运行，从 Artifacts 下载（下载 Actions 产物需要登录 GitHub）定期主线构建。
 
 注：主线构建不保证总是新于发布包。主线构建可能在部分情况下存在问题。
 
@@ -152,23 +152,23 @@ GitHub Actions 已验证以下 Linux 目标的容器构建、安装包和插件�
 
 手动构建的依赖与工具链准备见[构建说明](docs/BUILD.md#fcitx5-版本兼容)。
 
-### Arch Linux
+上表中的用户可以直接从本仓库快速构建最新代码。
 
-Arch Linux 及其衍生版用户可以直接从本仓库快速构建最新代码。
-
-先安装依赖，再下载项目并运行根目录脚本：
+先安装依赖，再下载项目并运行根目录脚本，这里以 Arch Linux 为例：
 
 ```sh
 sudo pacman -S --needed base-devel git cmake ninja rust cargo fcitx5 libime boost openssl librsvg gtk4 libadwaita python python-gobject
 git clone https://github.com/0xarch/CowType.git
 cd CowType
-bash build-arch.sh --check
-bash build-arch.sh
+bash build.sh --check
+bash build.sh arch
 ```
 
-脚本下载并校验默认词库和编译依赖，完成生产构建后将安装包放在 `dist/`。请用普通用户运行，首次构建需要网络；不会下载语音模型或自动安装软件。生产构建不编译或运行开发测试，开发者可按[构建与打包说明](docs/BUILD.md)单独运行完整测试。
+Debian/Deepin/openKylin/Ubuntu 最后需运行 `bash build.sh deb`，Fedora/openSUSE 则为 `bash build.sh rpm`。
 
-成功后按实际生成的包名使用 `sudo pacman -U` 安装。Fedora、Debian 的原生打包流程和自动发布规则见[打包说明](packaging/README.md)；其他环境的依赖、手动构建与高级选项见[构建文档](docs/BUILD.md)。
+脚本下载并校验默认词库和编译依赖，完成生产构建后将安装包放在 `dist/`。请用普通用户运行，首次构建需要网络；不会自动安装软件。生产构建不编译或运行开发测试，开发者可按[构建与打包说明](docs/BUILD.md)单独运行完整测试。
+
+详细的原生打包流程和自动发布规则见[打包说明](packaging/README.md)；其他环境的依赖、手动构建与高级选项见[构建文档](docs/BUILD.md)。
 
 安装或升级完成后需重新启动 Fcitx5 以加载插件。打开应用菜单中的 **CowType 设置**，或运行 `cowtype-config` 调整偏好。
 

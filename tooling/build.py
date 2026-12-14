@@ -43,12 +43,11 @@ def system_distribution():
     return family, (family or 'unknown') + suffix
 
 
-def target_family(target):
+def distribution_family(target):
     for family in FAMILIES:
         if re.fullmatch(re.escape(family) + r'(?:[0-9][0-9.]*|unstable)?', target):
             return family
-    raise ValueError('Unsupported distribution. Use arch, debian, ubuntu, deepin, openkylin, '
-                     'fedora, opensusetumbleweed or opensuseleap (optionally with a version).')
+    raise ValueError('Unsupported distribution identifier: ' + target)
 
 
 def require_tools(names):
@@ -99,10 +98,12 @@ def prepare(work):
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog='Examples: ./build.sh; ./build.sh arch; ./build.sh debian --check; '
+        epilog='Examples: ./build.sh; ./build.sh arch; ./build.sh deb --check; '
                './build.sh source. Packages are written to dist/. Dependencies must be '
                'installed beforehand. Builds do not install packages or run tests.')
-    parser.add_argument('target', nargs='?', help='Native distribution, or source for the shared offline archive')
+    parser.add_argument('target', nargs='?', choices=('arch', 'deb', 'rpm', 'source'),
+                        help='Native package format, or source for the shared offline archive')
+    parser.add_argument('--distro', help='Distribution label for CI (default: current system)')
     parser.add_argument('--check', action='store_true', help='Check prerequisites and source manifest without downloading or building')
     parser.add_argument('--prepared', action='store_true', help='Use already prepared dictionaries/vendor inputs without downloads')
     parser.add_argument('--output', type=Path, default=ROOT / 'dist', help='Native package output directory (default: dist/)')
@@ -110,13 +111,15 @@ def main():
     stage = 'environment checks'
     try:
         host_family, host_target = system_distribution()
-        target = args.target or host_target
-        family = 'source' if target == 'source' else target_family(target)
-        if family != 'source' and family != host_family:
-            raise ValueError('Run on the target distribution or inside its container. '
-                             f'This system is {host_target}, requested {target}.')
-        if target == family and family != 'source':
-            target = host_target
+        target = args.target or FAMILIES.get(host_family)
+        if target is None:
+            raise ValueError('Unsupported distribution: ' + host_target)
+        family = 'source' if target == 'source' else host_family
+        if target != 'source' and FAMILIES.get(host_family) != target:
+            raise ValueError(f'This system is {host_target}; package format {target} is incompatible.')
+        distro = args.distro or host_target
+        if args.distro and (target == 'source' or distribution_family(distro) != host_family):
+            raise ValueError('--distro must identify the current distribution family.')
         check_environment(family)
         run(sys.executable, ROOT / 'tooling/development.py')
         if args.check:
@@ -158,7 +161,7 @@ def main():
                 if not libdir.startswith('/usr/'):
                     raise ValueError('Expected Fcitx5 library directory under /usr/, got ' + libdir)
                 run(sys.executable, source / 'tooling/package_linux.py', '--source', source,
-                    '--format', FAMILIES[family], '--distro', target, '--libdir', libdir[5:],
+                    '--format', target, '--distro', distro, '--libdir', libdir[5:],
                     '--output', output)
         print('Package build completed. Output: ' + str(output))
         return 0

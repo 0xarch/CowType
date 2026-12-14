@@ -96,8 +96,8 @@
     },
     {
       "path": "STRUCTURES.md",
-      "sha256": "e653a27112b1df718910dd86bb0106ebae0fa28a0871cfaad89be1626a5a0327",
-      "bytes": 3992
+      "sha256": "23ddc40cd68f321b39552e72319923190cc4de975bca264c50283ad711a20c34",
+      "bytes": 3949
     },
     {
       "path": "assets/icons/README.md",
@@ -108,11 +108,6 @@
       "path": "assets/icons/hicolor/scalable/apps/cowtype.svg",
       "sha256": "f0e91e6c214d2cd2359239e210bf35fb42295c74429c6d84abb3e08b4b954388",
       "bytes": 745
-    },
-    {
-      "path": "build-arch.sh",
-      "sha256": "59a16aa3926c33ee0fedacf5e3b2e68fed879553bd66a4676801611b3332b4dd",
-      "bytes": 207
     },
     {
       "path": "build.sh",
@@ -131,8 +126,8 @@
     },
     {
       "path": "docs/BUILD.md",
-      "sha256": "eac3cd17ff099797d1e08cfbd18abb3828b32f783648e320651f05a6dd2415fb",
-      "bytes": 12355
+      "sha256": "20f52d3364151fdd4e0e6bc187b2faf092e3fdb8e3288f0366cbd741408baea4",
+      "bytes": 12237
     },
     {
       "path": "docs/DBUS.md",
@@ -191,8 +186,8 @@
     },
     {
       "path": "packaging/README.md",
-      "sha256": "3bdc84cddcfca7dff8e8503c786db8d39ed03c01d96f2ca83f97e24727c80d77",
-      "bytes": 5389
+      "sha256": "31152957ee5ab3d6a1cec3851b2bbf94ea4141320c586f18dc5d25e10ca27987",
+      "bytes": 5363
     },
     {
       "path": "packaging/arch/PKGBUILD.in",
@@ -971,8 +966,8 @@
     },
     {
       "path": "tests/test_build.py",
-      "sha256": "1a88bf9792412a6e74d8a7ebeff7aee958e445b9866bfb5d8ca3fdac2dca4f5a",
-      "bytes": 6934
+      "sha256": "99c3d5132a27a4c228b792b64e8a280942c87b72ba405be7ed83c97b2c0b9204",
+      "bytes": 8205
     },
     {
       "path": "tests/test_custom.py",
@@ -1036,13 +1031,13 @@
     },
     {
       "path": "tooling/build.py",
-      "sha256": "1ff91b9f037a3c494f05640d3989181fbc4a76adf301c61043702fc67681d064",
-      "bytes": 8159
+      "sha256": "2405993b78035f6f1c24c2db8eb78fba0ee487ca838ab749fcbf49fd1108e376",
+      "bytes": 8389
     },
     {
       "path": "tooling/ci-linux.sh",
-      "sha256": "a31ceab6e535076645d437b326c5df5566ff93cf7977ff194a3cfd6ac5b3a352",
-      "bytes": 5776
+      "sha256": "953ff8202705872df779e581e85b540c750409b0e348249dbf68e5b15f346030",
+      "bytes": 5804
     },
     {
       "path": "tooling/ci-rust.py",
@@ -1061,8 +1056,8 @@
     },
     {
       "path": "tooling/development.py",
-      "sha256": "7f3154c3a6062db041c7bfa78ae184fd5e686620aa561c5c0242920905019c6e",
-      "bytes": 5226
+      "sha256": "2d897f310ace7c147e07a9b8029472d29dd3cd0d2c84951a60821a5928cd1c0b",
+      "bytes": 5209
     },
     {
       "path": "tooling/icons.cmake",

@@ -2,20 +2,15 @@
 
 ## 本地一行式打包
 
-打包入口需要 Python 3.11+。在目标发行版安装构建依赖后，从项目根目录运行 `./build.sh`，自动识别当前系统并生成原生安装包。也可显式指定发行版：
+打包入口需要 Python 3.11+。在目标发行版安装构建依赖后，从项目根目录运行 `./build.sh`，自动识别当前系统并生成原生安装包。也可显式指定包格式：
 
 ```sh
-./build.sh arch
-./build.sh debian
-./build.sh ubuntu
-./build.sh deepin
-./build.sh openkylin
-./build.sh fedora
-./build.sh opensusetumbleweed
-./build.sh opensuseleap
+./build.sh arch  # Arch Linux
+./build.sh deb   # Debian、Ubuntu、Deepin、openKylin
+./build.sh rpm   # Fedora、openSUSE Tumbleweed、openSUSE Leap
 ```
 
-命令使用当前系统的编译器、依赖和打包工具。构建其他发行版的包需要在对应系统或容器中运行，切换参数不会建立容器或切换架构。无版本后缀的参数使用 `/etc/os-release` 中的版本，CI 可使用 `debianunstable`、`fedora45`、`deepin25` 等明确标识。支持范围见[打包说明](../packaging/README.md)。
+命令使用当前系统的编译器、依赖和打包工具。发行版名称、版本和库目录由当前系统识别；CI 通过 `--distro debianunstable`、`--distro fedora45` 等显式标注目标版本。打包其他系统或架构时在对应环境或容器中运行。支持范围见[打包说明](../packaging/README.md)。
 
 `./build.sh --check` 检查主要工具、Rust 版本、Fcitx5/OpenSSL pkg-config 和源码清单，不下载或编译。Arch 额外通过 pacman 检查 PKGBUILD 的依赖；其他系统的完整 C++ 依赖由 CMake 配置检查。`./build.sh --help` 列出参数。脚本不安装依赖或安装包，不下载模型，不运行开发测试。
 
@@ -37,7 +32,7 @@ cd CowType
 请用普通用户运行脚本。
 脚本先检查依赖，再准备默认雾凇、五笔词库和 Rust 编译依赖，最后调用 makepkg 编译和打包。生产构建不编译或运行测试；开发验证请使用下方的独立测试命令。
 首次准备需要访问 GitHub 和 crates.io；后续会复用下载缓存。
-可先用 `./build.sh arch --check` 检查环境，此命令不下载或编译。`build-arch.sh` 是相同入口的兼容包装。
+可先用 `./build.sh arch --check` 检查环境，此命令不下载或编译。
 
 成功后安装包在 `dist/`。使用 `pacman -U dist/<package>` 安装。
 
@@ -123,7 +118,7 @@ sudo zypper install --no-recommends gcc-c++ make cmake ninja rust cargo libime-d
 安装依赖并确认源码清单后，可用普通用户生成生产包：
 
 ```sh
-./build.sh opensusetumbleweed
+./build.sh rpm
 ```
 
 生成的包可用 `sudo zypper install ./dist/cowtype-*.opensusetumbleweed.x86_64.rpm` 安装。Fcitx5 插件安装到 `/usr/lib64/fcitx5`。Python 通用包名由 Tumbleweed 的对应版本包提供，打包工具为 GTK/libadwaita 显式声明 typelib 运行依赖。
