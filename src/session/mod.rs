@@ -574,6 +574,20 @@ impl Session {
             if let Some(learning) = &self.learning {
                 if let Ok(l) = learning.lock() {
                     let now = crate::learning::now();
+                    if !self.config.shuangpin {
+                        for remembered in l.candidates(&self.remaining, now, self.config.completion)
+                        {
+                            if let Some(candidate) = self.candidates.iter_mut().find(|candidate| {
+                                candidate.text == remembered.text
+                                    && candidate.reading == remembered.reading
+                                    && !candidate.has_remaining
+                            }) {
+                                candidate.kind = candidate.kind.min(remembered.kind);
+                            } else {
+                                self.candidates.push(remembered);
+                            }
+                        }
+                    }
                     self.candidates.sort_by(|a, b| {
                         a.has_remaining
                             .cmp(&b.has_remaining)

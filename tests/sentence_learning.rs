@@ -306,23 +306,23 @@ fn segmented_composition_learns_complete_phrase_once_and_undoes_as_one_commit() 
         let time = cowtype::learning::now();
         assert_eq!(
             state.score("wo xi huan xie zuo", "我喜欢写作", time),
-            expected
+            expected * 5
         );
         assert_eq!(state.score("wo", "我", time), expected);
-        assert_eq!(state.score("xi huan", "喜欢", time), expected);
-        assert_eq!(state.score("xie zuo", "写作", time), expected);
+        assert_eq!(state.score("xi huan", "喜欢", time), expected * 2);
+        assert_eq!(state.score("xie zuo", "写作", time), expected * 2);
         assert_eq!(
             state.ranking_score("wo xi huan xie zuo", "我喜欢写作", time),
-            expected - 1
+            (expected - 1) * 5
         );
     }
     assert!(!session.key(Event::press(Key::Backspace)).handled);
     let state = learned.lock().unwrap();
     let time = cowtype::learning::now();
-    assert_eq!(state.score("wo xi huan xie zuo", "我喜欢写作", time), 1);
+    assert_eq!(state.score("wo xi huan xie zuo", "我喜欢写作", time), 5);
     assert_eq!(state.score("wo", "我", time), 1);
-    assert_eq!(state.score("xi huan", "喜欢", time), 1);
-    assert_eq!(state.score("xie zuo", "写作", time), 1);
+    assert_eq!(state.score("xi huan", "喜欢", time), 2);
+    assert_eq!(state.score("xie zuo", "写作", time), 2);
 }
 
 #[test]
@@ -339,7 +339,7 @@ fn single_phrase_is_not_double_counted_and_punctuation_adds_complete_candidate_r
             .lock()
             .unwrap()
             .score("ni hao", "你好", cowtype::learning::now()),
-        1
+        2
     );
 
     type_composition(&mut session, "woxihuan");
@@ -357,7 +357,7 @@ fn single_phrase_is_not_double_counted_and_punctuation_adds_complete_candidate_r
     let state = learned.lock().unwrap();
     assert_eq!(
         state.score("wo xi huan", "我喜欢", cowtype::learning::now()),
-        1
+        3
     );
     assert_eq!(
         state.score("wo xi huan", "我喜欢，", cowtype::learning::now()),
@@ -418,4 +418,108 @@ fn raw_suffix_cancellation_and_explicit_content_do_not_create_phrase_memory() {
     session.set_scripts("riqi", vec![(0.0, "脚本内容".into())]);
     assert_eq!(session.select(0).commit.as_deref(), Some("脚本内容"));
     assert!(!learned.lock().unwrap().serialize().contains("脚本内容"));
+}
+
+#[test]
+fn remembered_phrase_missing_from_dictionary_is_recalled_and_ranked() {
+    let learned = Arc::new(Mutex::new(Learning::default()));
+    let time = cowtype::learning::now();
+    for _ in 0..10 {
+        learned
+            .lock()
+            .unwrap()
+            .confirm("an te luo pi ke", "安特洛匹克", time);
+    }
+    for raw in ["anteluopike", "an'te'luo'pi'ke"] {
+        let mut session = phrase_session(&learned);
+        type_composition(&mut session, raw);
+        let frame = session.frame();
+        assert_eq!(frame.candidates[0].text, "安特洛匹克");
+        assert_eq!(session.select(0).commit.as_deref(), Some("安特洛匹克"));
+    }
+    let state = learned.lock().unwrap();
+    assert!(state.candidates("ant'eluopike", time, true).is_empty());
+    assert!(state.candidates("anteluopi", time, false).is_empty());
+    assert!(state
+        .candidates("anteluopike", time + 180 * 86400, true)
+        .is_empty());
+    drop(state);
+    let mut config = SessionConfig::default();
+    config.learning = false;
+    let mut session = Session::new(Some(Arc::new(engine())), config);
+    session.set_learning(Some(learned));
+    type_composition(&mut session, "anteluopike");
+    assert!(!session
+        .frame()
+        .candidates
+        .iter()
+        .any(|c| c.text == "安特洛匹克"));
+}
+
+#[test]
+fn longer_words_gain_more_weight_and_repeated_words_support_prefix_recall() {
+    let mut state = Learning::default();
+    let time = cowtype::learning::now();
+    state.confirm("an", "安", time);
+    state.confirm("an te luo pi ke", "安特洛匹克", time);
+    assert_eq!(state.score("an", "安", time), 1);
+    assert_eq!(state.score("an te luo pi ke", "安特洛匹克", time), 5);
+    assert_eq!(
+        state.ranking_score("an te luo pi ke", "安特洛匹克", time),
+        0
+    );
+    assert!(state.candidates("ante", time, true).is_empty());
+    state.confirm("an te luo pi ke", "安特洛匹克", time);
+    assert_eq!(state.score("an te luo pi ke", "安特洛匹克", time), 10);
+    assert_eq!(
+        state.ranking_score("an te luo pi ke", "安特洛匹克", time),
+        5
+    );
+    for raw in ["an", "ante", "an'te'luo", "anteluopi"] {
+        let candidates = state.candidates(raw, time, true);
+        assert!(candidates.iter().any(|c| c.text == "安特洛匹克"
+            && c.kind == MatchKind::Completion
+            && c.consumed_bytes == raw.len()));
+    }
+    assert!(state.candidates("a", time, true).is_empty());
+    assert!(state.candidates("ant'elu", time, true).is_empty());
+    assert!(state.candidates("ante", time, false).is_empty());
+    let mut config = SessionConfig::default();
+    config.learning = true;
+    let mut session = Session::new(
+        Some(Arc::new(Engine::new(
+            Dictionary::from_tsv("an te\t安特\t100\n".as_bytes())
+                .unwrap()
+                .value,
+        ))),
+        config,
+    );
+    session.set_learning(Some(Arc::new(Mutex::new(state))));
+    type_composition(&mut session, "ante");
+    assert_eq!(session.frame().candidates[0].text, "安特");
+    assert_eq!(
+        select_word(&mut session, "安特洛匹克").commit.as_deref(),
+        Some("安特洛匹克")
+    );
+}
+
+#[test]
+fn existing_memory_values_are_recalled_without_relearning() {
+    let directory = std::env::temp_dir().join(format!("cowtype-recall-{}", std::process::id()));
+    std::fs::create_dir_all(&directory).unwrap();
+    let path = directory.join("memory.tsv");
+    let time = cowtype::learning::now();
+    std::fs::write(
+        &path,
+        format!("# cowtype-learning-v1\nan te luo pi ke\t安特洛匹克\t10\t{time}\n"),
+    )
+    .unwrap();
+    let state = Learning::load(&path);
+    assert_eq!(state.score("an te luo pi ke", "安特洛匹克", time), 10);
+    assert_eq!(
+        state.candidates("anteluopike", time, true)[0].text,
+        "安特洛匹克"
+    );
+    assert_eq!(state.candidates("ante", time, true)[0].text, "安特洛匹克");
+    std::fs::remove_dir_all(directory).unwrap();
 }

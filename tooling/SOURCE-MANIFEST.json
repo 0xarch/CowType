@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "reviewed_on": "2026-11-26",
+  "reviewed_on": "2026-12-14",
   "scope": "Project source snapshot; excludes build output, models and user data",
   "files": [
     {
@@ -136,8 +136,8 @@
     },
     {
       "path": "docs/DICTIONARIES.md",
-      "sha256": "cef5b40eeee4ac28bc7d31fe02ec3445e7710fb0ca765a43787c023f6a46d1f8",
-      "bytes": 7283
+      "sha256": "d003138e1783a5684f845ff21a4d24c77bec8034f1800d57b99cb209bfa421b2",
+      "bytes": 7571
     },
     {
       "path": "docs/PUBLIC-SOURCES.json",
@@ -166,8 +166,8 @@
     },
     {
       "path": "docs/USAGE.md",
-      "sha256": "d28d315a79461fc190d57d6ffab9c48ccbcfcacf93eaf3ef219956ed59071d7f",
-      "bytes": 11524
+      "sha256": "cd77ce291820ffb2db91ec578c99118595f83df9944bbf0665d4585488ff4e54",
+      "bytes": 12008
     },
     {
       "path": "i18n/README.md",
@@ -746,8 +746,8 @@
     },
     {
       "path": "src/learning/mod.rs",
-      "sha256": "212e25d104df15ff378b882f5f3292d6da7fcc884d5c1e7cf07406bd2a6c1fe9",
-      "bytes": 8007
+      "sha256": "5e5e5cfcdb7aee46239782d409e255f87ef71d1c690966752650b55dfb33c118",
+      "bytes": 10810
     },
     {
       "path": "src/learning/service.rs",
@@ -761,8 +761,8 @@
     },
     {
       "path": "src/session/mod.rs",
-      "sha256": "6bd6111080eea7ca3418ccbd11e4fc9eb01976b718cec1aa3ece1023dd4d1f44",
-      "bytes": 26120
+      "sha256": "3b347ba189043834a3f16c57a1b6aaf241f691bd61bac8e97a581a3baeb6dd9d",
+      "bytes": 26903
     },
     {
       "path": "src/session/punctuation.rs",
@@ -821,7 +821,7 @@
     },
     {
       "path": "tests/learning_edits.rs",
-      "sha256": "f69ed3b651eead8084bce94eb6d44307afe5221705feb59fd45aac74b505d8a4",
+      "sha256": "0bd370f1bb7db70c89859fe3e85bcbf6c3d56714138d79854763b4a3bc24bd86",
       "bytes": 4923
     },
     {
@@ -951,8 +951,8 @@
     },
     {
       "path": "tests/sentence_learning.rs",
-      "sha256": "715ab338b4118e8765e4bd7f5a95c5aebc93758d41fc217e280c6f83b52ff358",
-      "bytes": 14732
+      "sha256": "2d8d6de299735e387f34a3729705d0fc068f22e2d62941386b289995d455aa75",
+      "bytes": 18773
     },
     {
       "path": "tests/session.rs",

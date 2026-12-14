@@ -125,5 +125,5 @@ fn running_writer_applies_edits_and_preserves_new_confirmations() {
     drop(service);
     let loaded = Learning::load(&f.path());
     assert_eq!(loaded.score("shan", "山", now()), 9);
-    assert_eq!(loaded.score("ni hao", "你好", now()), 1);
+    assert_eq!(loaded.score("ni hao", "你好", now()), 2);
 }
