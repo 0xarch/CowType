@@ -1,8 +1,29 @@
 # 构建、测试与打包
 
-## Arch Linux：从源码生成安装包
+## 本地一行式打包
 
-如果只是想安装使用，从这里开始即可。
+打包入口需要 Python 3.11+。在目标发行版安装构建依赖后，从项目根目录运行 `./build.sh`，自动识别当前系统并生成原生安装包。也可显式指定发行版：
+
+```sh
+./build.sh arch
+./build.sh debian
+./build.sh ubuntu
+./build.sh deepin
+./build.sh openkylin
+./build.sh fedora
+./build.sh opensusetumbleweed
+./build.sh opensuseleap
+```
+
+命令使用当前系统的编译器、依赖和打包工具。构建其他发行版的包需要在对应系统或容器中运行，切换参数不会建立容器或切换架构。无版本后缀的参数使用 `/etc/os-release` 中的版本，CI 可使用 `debianunstable`、`fedora45`、`deepin25` 等明确标识。支持范围见[打包说明](../packaging/README.md)。
+
+`./build.sh --check` 检查主要工具、Rust 版本、Fcitx5/OpenSSL pkg-config 和源码清单，不下载或编译。Arch 额外通过 pacman 检查 PKGBUILD 的依赖；其他系统的完整 C++ 依赖由 CMake 配置检查。`./build.sh --help` 列出参数。脚本不安装依赖或安装包，不下载模型，不运行开发测试。
+
+默认输出位于 `dist/`，可用 `--output /path/to/packages` 指定原生包输出目录。首次准备会下载锁定词库与 Cargo 依赖，后续复用缓存；临时词库转换和 vendor 输入在退出时清理。准备阶段还在 `dist/` 生成离线源码归档与 PKGBUILD。
+
+离线源码归档解压后可运行 `./build.sh --prepared`，使用归档中的 `build/data` 和 `build/voice-vendor` 打包，跳过下载。`./build.sh source` 只准备与校验离线源码归档，供 CI 的各发行版任务共享。
+
+## Arch Linux 依赖与安装
 
 ```sh
 # 准备材料
@@ -10,13 +31,13 @@ sudo pacman -S --needed base-devel git cmake ninja rust cargo fcitx5 libime boos
 git clone https://github.com/0xarch/CowType.git
 cd CowType
 # 构建
-bash build-arch.sh
+./build.sh arch
 ```
 
 请用普通用户运行脚本。
 脚本先检查依赖，再准备默认雾凇、五笔词库和 Rust 编译依赖，最后调用 makepkg 编译和打包。生产构建不编译或运行测试；开发验证请使用下方的独立测试命令。
 首次准备需要访问 GitHub 和 crates.io；后续会复用下载缓存。
-可先用 `bash build-arch.sh --check` 检查环境，此命令不下载或编译。
+可先用 `./build.sh arch --check` 检查环境，此命令不下载或编译。`build-arch.sh` 是相同入口的兼容包装。
 
 成功后安装包在 `dist/`。使用 `pacman -U dist/<package>` 安装。
 
@@ -24,7 +45,7 @@ bash build-arch.sh
 
 遇到问题时：
 
-- **提示缺少依赖**：按脚本显示的 `sudo pacman -S --needed ...` 命令安装，再重新运行脚本。Arch 需要保持系统更新；不要只刷新软件源而不升级系统。
+- **提示缺少依赖**：按上方 `sudo pacman -S --needed ...` 依赖命令安装，再重新运行脚本。Arch 需要保持系统更新；不要只刷新软件源而不升级系统。
 - **Rust 提示没有默认工具链**：如果使用 rustup，先运行 `rustup default stable`。
 - **下载失败**：检查到 GitHub、crates.io 的网络连接，再重新运行；不需要清空整个构建目录。脚本会显示失败阶段。
 - **源码清单不匹配**：未修改源码时请重新下载完整项目。开发者确认自己的改动后，按下文更新清单；脚本不会自动认可源码变化。
@@ -71,20 +92,14 @@ ctest --test-dir build/native --output-on-failure
 
 ## 源码清单与 Arch 包
 
-手动打包前，除了上面准备的 `build/data` 词典，还需归档锁文件对应的 Rust 依赖：
-
-```sh
-cargo vendor --locked --versioned-dirs --manifest-path src-voice/Cargo.toml build/voice-vendor
-```
-
-准备好后，确认源码改动并更新清单，再打包。直接使用根目录脚本会自动准备依赖并校验清单。
+确认源码改动后更新清单，再通过统一入口打包：
 
 ```sh
 ./tooling/update-source-manifest.sh
-python3 tooling/package_arch.py
-cd build/arch
-PKGDEST="$PWD/../../dist" makepkg --cleanbuild --force
+./build.sh arch
 ```
+
+仅导出锁定输入的离线源码归档时使用 `./build.sh source`。已有 `build/data` 和 `build/voice-vendor` 时使用 `./build.sh source --prepared`，校验输入后生成归档。Arch、Deb 和 RPM 的底层模板与打包工具由统一入口调用。
 
 源码清单在 tooling/SOURCE-MANIFEST.json，可随正常代码修改更新，不再绑定阶段性快照或冻结组件。它仍排除用户日志、模型、Git 元数据及构建目录，并验证文件摘要和文档链接。根目录 README.md 仅登记路径，不校验内容哈希或字节数；其文件存在性、文档链接检查和源码归档保留。Arch 源码归档另行校验词库的锁定输入/输出和 build/voice-vendor 依赖摘要。发行包不包含模型。
 
@@ -105,10 +120,10 @@ sudo zypper install --no-recommends gcc-c++ make cmake ninja rust cargo libime-d
   dbus-1 findutils file ca-certificates
 ```
 
-按上文准备固定版本的词库、Cargo vendor 并更新源码清单后，可用普通用户生成生产包：
+安装依赖并确认源码清单后，可用普通用户生成生产包：
 
 ```sh
-python3 tooling/package_linux.py --source . --format rpm --distro opensusetumbleweed --libdir lib64 --output dist
+./build.sh opensusetumbleweed
 ```
 
 生成的包可用 `sudo zypper install ./dist/cowtype-*.opensusetumbleweed.x86_64.rpm` 安装。Fcitx5 插件安装到 `/usr/lib64/fcitx5`。Python 通用包名由 Tumbleweed 的对应版本包提供，打包工具为 GTK/libadwaita 显式声明 typelib 运行依赖。

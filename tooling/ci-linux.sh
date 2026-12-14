@@ -61,12 +61,11 @@ build)
   python3 -m unittest discover -s "$source_dir/tests" -p 'test_*.py'
   case "$2" in
     arch)
-      mkdir -p build/arch dist/packages
-      cp dist/PKGBUILD "$archive" build/arch/
-      chown -R builder:builder build/arch dist/packages
-      runuser -u builder -- env PKGDEST="$PWD/dist/packages" bash -c 'cd build/arch && makepkg --cleanbuild --force --noconfirm'
+      mkdir -p dist/packages
+      chown -R builder:builder "$source_dir" dist/packages
+      runuser -u builder -- "$source_dir/build.sh" arch --prepared --output "$PWD/dist/packages"
       ;;
-    *) python3 "$source_dir/tooling/package_linux.py" --source "$source_dir" --format "${3:?deb or rpm}" --distro "$2" --libdir "$libdir" --output "$PWD/dist/packages" ;;
+    *) "$source_dir/build.sh" "$2" --prepared --output "$PWD/dist/packages" ;;
   esac
   ;;
 verify)

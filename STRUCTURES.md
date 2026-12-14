@@ -2,7 +2,8 @@
 
 | 路径 | 用途 |
 |---|---|
-| build-arch.sh | Arch x86_64 一键准备、生产构建与打包入口；安装包输出到 dist/ |
+| build.sh | 本地与 CI 的统一原生打包入口，自动识别发行版或接受发行版参数；实现位于 tooling/build.py，安装包输出到 dist/ |
+| build-arch.sh | 调用 build.sh arch 的兼容入口 |
 | src/ | Rust 本体：词典、候选、CLDR 表情符号匹配、组句、会话、学习、配置、i18n、C ABI 和 CLI |
 | src-fcitx5/ | C++ Fcitx5 插件、libime 适配、候选显示、热键、配置和诊断；gb18030/ 和 unicode/ 提供独立码表输入，engine/shortcuts.h 派发统一功能快捷键；compat/ 集中处理不同 Fcitx5 版本的目录、转义解析及工厂导出；include/cowtype2.h 定义 ABI |
 | src-settings/ | Python GTK4/libadwaita 设置程序、学习记忆查看与编辑、配置读写、启动器、桌面入口和文案读取 |
@@ -14,7 +15,7 @@
 | assets/icons/ | 只保留 scalable SVG；hicolor 多尺寸 PNG 在构建目录生成 |
 | i18n/ | en_US.tsv、zh_CN.tsv 统一界面文案 |
 | tests/ | Rust/Python 单元和集成测试、合成词典、原生 Fcitx5/C ABI 探针 |
-| tooling/ | 文案编译、源码清单检查和 Arch 源码打包工具 |
+| tooling/ | 文案编译、源码清单检查、统一构建入口及原生打包工具 |
 | packaging/ | Arch、Debian 和 RPM 原生包模板 |
 | .github/workflows/ | Linux 容器构建、测试、原生包与标签发布 |
 | docs/ | 使用、构建、版权与来源说明 |

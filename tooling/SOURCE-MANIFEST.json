@@ -10,13 +10,13 @@
     },
     {
       "path": ".github/workflows/linux-packages.yml",
-      "sha256": "7a46578f8210a6576c4b48793343a91f1ff0e212dc425b94669f3d749b55345f",
-      "bytes": 5808
+      "sha256": "f19916c6f5dd040f4b2e52640430f6daac00cb717d41213c507eede070ae160c",
+      "bytes": 5571
     },
     {
       "path": ".github/workflows/platform-trials.yml",
-      "sha256": "8c07295ef09e5e99004e798384d840789cdd9313be0ed64074cb9f0c0852a764",
-      "bytes": 6131
+      "sha256": "1ea2da366730db551e9775240da8fe10f34607c2082363518b94873d85a2695c",
+      "bytes": 5894
     },
     {
       "path": ".github/workflows/publish-release.yml",
@@ -96,8 +96,8 @@
     },
     {
       "path": "STRUCTURES.md",
-      "sha256": "40101c1f727af9c3ced74f0add83881947e70f3712a10303590f8ce501a09959",
-      "bytes": 3859
+      "sha256": "e653a27112b1df718910dd86bb0106ebae0fa28a0871cfaad89be1626a5a0327",
+      "bytes": 3992
     },
     {
       "path": "assets/icons/README.md",
@@ -111,8 +111,13 @@
     },
     {
       "path": "build-arch.sh",
-      "sha256": "ca3bce8072e5c799eb2360c8316ac9545ee594892a8035e0154c89a3965f97fb",
-      "bytes": 3272
+      "sha256": "59a16aa3926c33ee0fedacf5e3b2e68fed879553bd66a4676801611b3332b4dd",
+      "bytes": 207
+    },
+    {
+      "path": "build.sh",
+      "sha256": "caf14af049338a27113f48e385226c5c4764a801159f79b65bf83a6a625ba924",
+      "bytes": 153
     },
     {
       "path": "docs/ATTRIBUTION.md",
@@ -126,8 +131,8 @@
     },
     {
       "path": "docs/BUILD.md",
-      "sha256": "a50cb1e957208c3eb67f2e0528c557c2d6816f350c9879871339cc8d17e6cfa7",
-      "bytes": 10947
+      "sha256": "eac3cd17ff099797d1e08cfbd18abb3828b32f783648e320651f05a6dd2415fb",
+      "bytes": 12355
     },
     {
       "path": "docs/DBUS.md",
@@ -186,8 +191,8 @@
     },
     {
       "path": "packaging/README.md",
-      "sha256": "923562d6c326b6ccbe08d8028657715d88d2f37596f5d31bb09862c7e9e0f7ba",
-      "bytes": 5016
+      "sha256": "3bdc84cddcfca7dff8e8503c786db8d39ed03c01d96f2ca83f97e24727c80d77",
+      "bytes": 5389
     },
     {
       "path": "packaging/arch/PKGBUILD.in",
@@ -965,6 +970,11 @@
       "bytes": 13836
     },
     {
+      "path": "tests/test_build.py",
+      "sha256": "1a88bf9792412a6e74d8a7ebeff7aee958e445b9866bfb5d8ca3fdac2dca4f5a",
+      "bytes": 6934
+    },
+    {
       "path": "tests/test_custom.py",
       "sha256": "6dd7579a07f75b4475b4e765df21f843af4d3100292ebce9dafd4aee8bfc619d",
       "bytes": 3156
@@ -1021,13 +1031,18 @@
     },
     {
       "path": "tooling/README.md",
-      "sha256": "d9124afe99eaa7a40eeb2f17a02eb2b4a1a4963cd06c7d224dd33e85743d00c7",
-      "bytes": 2108
+      "sha256": "b4e620e1f18eb16ae1a37a26c494f9078fb6bbc9241cca6263d29bdf5b54350b",
+      "bytes": 2317
+    },
+    {
+      "path": "tooling/build.py",
+      "sha256": "1ff91b9f037a3c494f05640d3989181fbc4a76adf301c61043702fc67681d064",
+      "bytes": 8159
     },
     {
       "path": "tooling/ci-linux.sh",
-      "sha256": "384cc93b90ea7a3a954a05cc22b30bdbcef3edeb7303400303ca64e0698681bb",
-      "bytes": 5954
+      "sha256": "a31ceab6e535076645d437b326c5df5566ff93cf7977ff194a3cfd6ac5b3a352",
+      "bytes": 5776
     },
     {
       "path": "tooling/ci-rust.py",
@@ -1046,8 +1061,8 @@
     },
     {
       "path": "tooling/development.py",
-      "sha256": "264ce8eb11230b1c469537bc12fcf1383ad3d0b8880b760ae253716956fc682e",
-      "bytes": 5214
+      "sha256": "7f3154c3a6062db041c7bfa78ae184fd5e686620aa561c5c0242920905019c6e",
+      "bytes": 5226
     },
     {
       "path": "tooling/icons.cmake",

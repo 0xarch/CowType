@@ -37,9 +37,7 @@ jobs:
         run: echo "value=$(python3 tooling/platform_trials.py matrix --targets "$TRIAL_TARGETS")" >> "$GITHUB_OUTPUT"
       - name: Prepare pinned offline inputs
         run: |
-          python3 src-data-tools/dictionaries/manage.py build-default --source-cache build/review --output build/data
-          cargo vendor --locked --versioned-dirs --manifest-path src-voice/Cargo.toml build/voice-vendor
-          python3 tooling/package_arch.py
+          ./build.sh source
       - uses: actions/upload-artifact@v4
         with:
           name: trial-prepared-source

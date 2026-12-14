@@ -1,12 +1,12 @@
 # 打包
 
-Arch x86_64 用户可在项目根目录运行 `bash build-arch.sh`，自动准备词库和编译依赖、校验源码并调用 makepkg；产物在 dist/，不会自动安装。生产包名为 cowtype，不编译或运行开发测试；原生测试需在开发构建中显式设置 BUILD_TESTING=ON。依赖与步骤见 [BUILD](../docs/BUILD.md)。
+用户在目标系统安装构建依赖后，可在项目根目录运行 `./build.sh` 自动识别发行版，或显式运行 `./build.sh arch`、`./build.sh debian`、`./build.sh fedora` 等。入口准备词库与编译依赖、校验源码并调用原生打包器；产物在 dist/。`--check` 检查主要前置条件，`--prepared` 使用离线归档中的输入。Arch 的 `build-arch.sh` 是兼容包装。生产包名为 cowtype，不编译或运行开发测试；原生测试需在开发构建中显式设置 BUILD_TESTING=ON。依赖与步骤见 [BUILD](../docs/BUILD.md)。
 
 arch/PKGBUILD.in 是源码归档模板。脚本生成带真实 SHA-256 的 build/arch/PKGBUILD 与 dist/PKGBUILD；归档包含固定词库和 Cargo vendor，不包含模型或个人数据。
 
 ## 多发行版 CI
 
-`.github/workflows/linux-packages.yml` 在 dev/main 推送、PR 和手动运行时验证源码并准备一次离线输入，然后构建：
+`.github/workflows/linux-packages.yml` 在 dev/main 推送、PR 和手动运行时验证源码并通过 `./build.sh source` 准备一次离线输入，然后构建：
 
 | 系统版本 | x86_64 | ARM64 | LoongArch64 | 格式 |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ arch/PKGBUILD.in 是源码归档模板。脚本生成带真实 SHA-256 的 build
 
 Fcitx5 的兼容基线为 5.1.11；目录 API、词典字段解析和插件工厂差异集中在 `src-fcitx5/compat/`，详见[版本兼容](../docs/BUILD.md#fcitx5-版本兼容)。其他实际依赖要求保持。Deepin 原生 Rust 1.81 过旧时，CI 在容器的 `/opt/cowtype-rust/` 使用经 SHA-256 校验的固定 rustup 1.28.2 准备 Rust 1.88.0 minimal，保留原生 Fcitx5/libime/GTK，不更换系统软件源。
 
-`tooling/package_linux.py` 为 Deb/RPM 提供原生打包：Deb 使用 dpkg-shlibdeps 推导 ELF 依赖，RPM 由 rpmbuild 推导；Python/GTK/libadwaita 依赖显式声明，openSUSE 使用原生 typelib 包名。Arch 复用 PKGBUILD。生产构建关闭测试，单独开发构建运行 10 项 CTest 与 Python 检查。容器实际安装后验证插件链接、图标、词库、隔离输入法事件、假翻译进程和已安装设置界面的 GTK 启动。Deb 验证仅安装必要依赖并重试下载，可选推荐包不作为安装验收前提；不会忽略必要依赖或跳过验证。不下载模型，不更改用户桌面。
+统一入口通过 `tooling/package_linux.py` 为 Deb/RPM 提供原生打包：Deb 使用 dpkg-shlibdeps 推导 ELF 依赖，RPM 由 rpmbuild 推导；Python/GTK/libadwaita 依赖显式声明，openSUSE 使用原生 typelib 包名。Arch 复用 PKGBUILD。容器的生产打包使用 `./build.sh <发行版> --prepared`，与本地共用入口。生产构建关闭测试，单独开发构建运行 10 项 CTest 与 Python 检查。容器实际安装后验证插件链接、图标、词库、隔离输入法事件、假翻译进程和已安装设置界面的 GTK 启动。Deb 验证仅安装必要依赖并重试下载，可选推荐包不作为安装验收前提；不会忽略必要依赖或跳过验证。不下载模型，不更改用户桌面。
 
 Tumbleweed 使用 `opensuse/tumbleweed:latest`，Leap 16.0 使用 `registry.opensuse.org/opensuse/leap:16.0`；RPM 文件分别带 `opensusetumbleweed`、`opensuseleap16.0` 后缀，CI 通过 zypper 安装再执行 rpm 验证。最小容器显式安装 DejaVu 字体以便无头 GTK 渲染。Debian unstable 与 Tumbleweed 是滚动目标，包面向各自原生依赖；所有包都应按系统和架构分别选择，不能视为跨发行版兼容包。
 

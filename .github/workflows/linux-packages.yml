@@ -28,9 +28,7 @@ jobs:
           python3 -m unittest discover -s src-model-tools/text-models -p 'test_*.py'
       - name: Prepare pinned offline inputs
         run: |
-          python3 src-data-tools/dictionaries/manage.py build-default --source-cache build/review --output build/data
-          cargo vendor --locked --versioned-dirs --manifest-path src-voice/Cargo.toml build/voice-vendor
-          python3 tooling/package_arch.py
+          ./build.sh source
       - uses: actions/upload-artifact@v4
         with:
           name: prepared-source
